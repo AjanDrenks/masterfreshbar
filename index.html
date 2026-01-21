@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASTER FRESH BAR - OFFICIEL</title>
+    <style>
+        :root {
+            --orange: #f39c12;
+            --blue: #5dade2;
+            --dark: #2c3e50;
+        }
+
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #fff; color: #333; overflow-x: hidden; }
+
+        /* HEADER & LOGO */
+        .main-header { border-bottom: 4px solid var(--orange); background: #fff; display: flex; flex-direction: column; align-items: center; }
+        .logo-box { background: var(--orange); color: white; padding: 15px 30px; text-align: center; font-weight: bold; width: 100%; box-sizing: border-box; }
+        
+        /* NAVIGATION MOBILE */
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; }
+        nav ul li { padding: 12px 10px; font-size: 11px; font-weight: bold; text-transform: uppercase; color: var(--dark); }
+        nav ul li.active { background: #eee; color: var(--orange); }
+
+        /* BANNIÈRE RÉPONSIVE */
+        .hero { 
+            position: relative; 
+            width: 100%; 
+            height: 250px; 
+            background: #444 url('entete.jpg') center/cover no-repeat; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .hero-overlay { 
+            background: rgba(0,0,0,0.5); 
+            width: 85%; 
+            padding: 15px; 
+            border: 2px solid white; 
+            text-align: center; 
+        }
+        .hero h1 { color: white; font-size: 1.4em; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* GRILLE DE CONTENU */
+        .container { padding: 20px; }
+        .section-title { border-bottom: 2px solid #eee; margin: 20px 0; padding-bottom: 5px; }
+        .section-title h2 { color: var(--blue); font-size: 1.2em; text-transform: uppercase; margin: 0; }
+
+        .card { margin-bottom: 30px; background: #fff; }
+        .card img { width: 100%; height: auto; border-radius: 4px; background: #eee; } /* Fond gris si image manquante */
+        .card h3 { font-size: 1.1em; margin: 10px 0 5px; }
+        .card p { font-size: 0.9em; color: #666; line-height: 1.4; }
+
+        /* SECTION PRIX */
+        .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f9f9f9; padding: 15px; border-radius: 8px; }
+        .price-box { background: white; padding: 15px; text-align: center; border: 1px solid #eee; }
+        .price-box span { display: block; font-size: 10px; color: var(--blue); text-transform: uppercase; font-weight: bold; }
+        .price-box strong { display: block; font-size: 1.2em; color: var(--orange); margin-top: 5px; }
+
+        .footer { text-align: center; padding: 20px; font-size: 10px; color: #999; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-box">MASTER FRESH BAR<br><small>AK WIFI 24/24</small></div>
+        <nav>
+            <ul>
+                <li class="active">Menu</li>
+                <li>WIFI PLAN</li>
+                <li>Barbeshop</li>
+                <li>Contact</li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-overlay">
+            <h1>SPESYAL BABANKOU AK BYE CHAK DIMANCH...</h1>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>WIFI 50 GOUD JOUNEN</h2>
+        </div>
+        
+        <div class="card">
+            <img src="wifi.jpg" alt="Cocktails">
+            <h3>PLAN POU YON JOUNEN</h3>
+            <p>Ak 50 goud selman, enjoy pandan tout jounen an pou jiskaske w bouke!!!</p>
+        </div>
+
+<div class="card">
+            <img src="maidin.jpg" alt="Cocktails">
+            <h3>MAIDIN BARBERSHOP</h3>
+            <p>Vin fe tet ou bel a pati de 250 goud.</p>
+        </div>
+
+        <div class="card">
+            <img src="pwomosyon.jpg" alt="Espace VIP">
+            <h3>PWOMOSYON</h3>
+            <p>Mache ak moun pouw ka pwofite wifi gratis.</p>
+        </div>
+
+        <div class="section-title">
+            <h2 style="color: var(--orange);">PLAN WIFI</h2>
+        </div>
+
+        <div class="price-grid">
+            <div class="price-box"><span>Plan jounen</span><strong>50 GDS</strong></div>
+            <div class="price-box"><span>Plan 5 jou</span><strong>225 GDS</strong></div>
+            <div class="price-box"><span>Plan 7 jou</span><strong>300 GDS</strong></div>
+            <div class="price-box"><span>Plan 30 jou</span><strong>1000 GDS</strong></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2026 MASTER FRESH BAR - TOUS DROITS RÉSERVÉS<br>
+        YON MASTER FRESH BAR POU TOUT WOBIYA.
+    </div>
+
+</body>
+</html>
