@@ -13,75 +13,165 @@
             --blue: #5dade2;
             --dark: #2c3e50;
             --light: #f8f9fa;
-            --header-height: 160px;
         }
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #fff; color: #333; }
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; padding: 0; 
+            background: #ffffff; color: #333; 
+        }
 
-        /* HEADER FIXE */
-        header { position: sticky; top: 0; z-index: 1000; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .logo-box { background: var(--orange); color: white; padding: 25px 15px; text-align: center; }
-        .logo-box h1 { margin: 0; font-size: clamp(1.8em, 5vw, 2.8em); letter-spacing: 2px; text-transform: uppercase; }
-        .logo-box small { display: block; font-size: clamp(1em, 3vw, 1.3em); font-weight: bold; margin-top: 5px; }
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
 
+        .logo-box {
+            background: var(--orange);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .logo-box h1 {
+            margin: 0;
+            font-size: clamp(1.8em, 5vw, 2.8em);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-box small {
+            display: block;
+            font-size: clamp(1em, 3vw, 1.3em);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* NAV */
         nav { border-bottom: 4px solid var(--orange); }
-        nav ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; overflow-x: auto; }
-        nav ul li a { display: block; padding: 15px 20px; text-decoration: none; color: var(--dark); font-weight: bold; font-size: 13px; text-transform: uppercase; }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0; margin: 0;
+            overflow-x: auto;
+        }
+        nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-        .hero { height: 250px; background: #333 url('entete.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; border-radius: 0 0 15px 15px; }
-        .hero-overlay { background: rgba(0,0,0,0.6); padding: 20px; border: 2px solid white; color: white; text-align: center; width: 80%; }
+        .hero {
+            height: 250px;
+            background: #333 url('entete.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 15px 15px;
+        }
+        .hero-overlay {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border: 2px solid white;
+            color: white;
+            text-align: center;
+            width: 80%;
+        }
 
-        .section-title { margin: 40px 0 20px; border-left: 5px solid var(--orange); padding-left: 15px; }
-        .section-title h2 { margin: 0; font-size: 1.5em; color: var(--blue); text-transform: uppercase; }
+        .section-title {
+            margin: 40px 0 20px;
+            border-left: 5px solid var(--orange);
+            padding-left: 15px;
+        }
+        .section-title h2 {
+            margin: 0;
+            font-size: 1.5em;
+            color: var(--blue);
+            text-transform: uppercase;
+        }
 
         /* GRID CARDS */
-        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column; }
-        
-        /* IMAGE CLICKABLE STYLE */
-        .img-container { height: 250px; cursor: zoom-in; overflow: hidden; }
-        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-        .card img:hover { transform: scale(1.05); }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
 
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img { width: 100%; height: 250px; object-fit: cover; background: #eee; }
         .card-content { padding: 15px; flex-grow: 1; }
         .card h3 { margin: 0 0 10px; font-size: 1.2em; color: var(--dark); }
         .card p { margin: 0; font-size: 0.95em; color: #666; }
 
-        /* LIGHTBOX SYSTEM (MODIFIÉ POUR LA TRANSPARENCE) */
-        #lightbox {
-            display: none; position: fixed; z-index: 2000;
-            top: 0; left: 0; width: 100%; height: 100%;
-            /* ICI : 0.7 rend le fond plus transparent que 0.9 */
-            background: rgba(0, 0, 0, 0.6); 
-            backdrop-filter: blur(5px); /* Optionnel: floute un peu l'arrière-plan */
-            justify-content: center; align-items: center;
-        }
-        #lightbox img { max-width: 90%; max-height: 80%; border: 3px solid white; border-radius: 5px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
-        #lightbox:target { display: flex; } 
-        .close-lightbox { position: absolute; top: 20px; right: 30px; color: white; font-size: 50px; text-decoration: none; font-weight: bold; }
-
         /* PRICING */
-        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-bottom: 30px; }
-        .price-box { background: var(--light); padding: 20px; text-align: center; border-radius: 10px; border: 1px solid #ddd; }
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .price-box {
+            background: var(--light);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
         .price-box span { display: block; font-size: 11px; color: var(--blue); font-weight: bold; }
         .price-box strong { display: block; font-size: 1.4em; color: var(--orange); margin-top: 8px; }
 
-        .cta-container { text-align: center; margin-top: 40px; }
-        .btn-wa { display: inline-block; background: #25d366; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(37,211,102,0.3); transition: 0.3s; }
+        /* CONTACT CTA */
+        .cta-container { text-align: center; margin-top: 20px; }
+        .btn-wa {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+            transition: 0.3s;
+        }
+        .btn-wa:hover { transform: translateY(-3px); }
 
-        footer { text-align: center; padding: 40px 20px; color: #888; font-size: 12px; background: #fdfdfd; margin-top: 40px; border-top: 1px solid #eee; }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 12px;
+            background: #fdfdfd;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
     </style>
 </head>
 <body>
-
-    <div id="lightbox" onclick="window.location.hash='#'">
-        <a href="#" class="close-lightbox">&times;</a>
-        <img id="lightbox-img" src="" alt="Zoom">
-    </div>
 
     <header>
         <div class="logo-box">
@@ -99,39 +189,55 @@
     </header>
 
     <div class="container">
+        
         <div class="hero"> 
-            <div class="hero-overlay"><h2>SPESYAL SOU BABANKOU AK BYE</h2></div>
+            <div class="hero-overlay">
+                <h2>SPESYAL SOU BABANKOU AK BYE</h2>
+            </div>
         </div>
 
-        <div id="promos" class="section-title"><h2>Sèvis nou yo</h2></div>
+        <div id="promos" class="section-title">
+            <h2>Sèvis nou yo</h2>
+        </div>
+        
         <div class="grid-cards">
             <div class="card">
-                <div class="img-container" onclick="openLightbox('wifipromo.jpg')">
-                    <img src="wifipromo.jpg" alt="Plan Wifi" loading="lazy">
+                <img src="wifipromo.jpg" alt="Plan Wifi" loading="lazy">
+                <div class="card-content">
+                    <h3>PLAN POU YON JOUNEN</h3>
+                    <p>Wifi rapid e ilimite chak jou pandan tout jounen an.</p>
                 </div>
-                <div class="card-content"><h3>PLAN POU YON JOUNEN</h3><p>Wifi rapid e ilimite chak jou pandan tout jounen an.</p></div>
             </div>
+
             <div id="barber" class="card">
-                <div class="img-container" onclick="openLightbox('maidin.jpg')">
-                    <img src="maidin.jpg" alt="Barbershop" loading="lazy">
+                <img src="maidin.jpg" alt="Barbershop" loading="lazy">
+                <div class="card-content">
+                    <h3>MAIDIN BARBERSHOP</h3>
+                    <p>Vin fe tet ou bel nan men pwofesyonèl a pati de 250 goud.</p>
                 </div>
-                <div class="card-content"><h3>MAIDIN BARBERSHOP</h3><p>Vin fe tet ou bel nan men pwofesyonèl a pati de 250 goud.</p></div>
             </div>
+
             <div class="card">
-                <div class="img-container" onclick="openLightbox('pwomosyon.jpg')">
-                    <img src="pwomosyon.jpg" alt="Promotion" loading="lazy">
+                <img src="pwomosyon.jpg" alt="Promotion" loading="lazy">
+                <div class="card-content">
+                    <h3>PWOMOSYON</h3>
+                    <p>Mache ak moun pouw ka pwofite de wifi gratis.</p>
                 </div>
-                <div class="card-content"><h3>PWOMOSYON</h3><p>Mache ak moun pouw ka pwofite de wifi gratis.</p></div>
             </div>
+
             <div class="card">
-                <div class="img-container" onclick="openLightbox('Six.jpg')">
-                    <img src="Six.jpg" alt="Fidélité" loading="lazy">
+                <img src="Six.jpg" alt="Fidélité" loading="lazy">
+                <div class="card-content">
+                    <h3>FIDELITE</h3>
+                    <p>Apre 6 jou afile wap peye wifi an, 7e jou an se kado pa w.</p>
                 </div>
-                <div class="card-content"><h3>FIDELITE</h3><p>Apre 6 jou afile wap peye wifi an, 7e jou an se kado pa w.</p></div>
             </div>
         </div>
 
-        <div id="wifi" class="section-title"><h2>Pri Plan WiFi</h2></div>
+        <div id="wifi" class="section-title">
+            <h2>Pri Plan WiFi</h2>
+        </div>
+
         <div class="price-grid">
             <div class="price-box"><span>Plan Jounen</span><strong>50 GDS</strong></div>
             <div class="price-box"><span>Plan 5 Jou</span><strong>225 GDS</strong></div>
@@ -139,38 +245,38 @@
             <div class="price-box"><span>Plan 30 Jou</span><strong>1000 GDS</strong></div>
         </div>
 
-        <div id="contact" class="section-title"><h2>Konekte Kounye a</h2></div>
+        <div id="contact" class="section-title">
+            <h2>Konekte Kounye a</h2>
+        </div>
+
         <div class="grid-cards">
             <div class="card">
-                <div class="img-container" onclick="openLightbox('modpas.jpg')">
-                    <img src="modpas.jpg" alt="WiFi Code" loading="lazy">
+                <img src="modpas.jpg" alt="WiFi Code" loading="lazy">
+                <div class="card-content">
+                    <h3>WIFI PASSWORD</h3>
+                    <p>Anrejistre modpas la epi al enjoy wifi w jiskaske w bouke.</p>
                 </div>
-                <div class="card-content"><h3>WIFI PASSWORD</h3><p>Anrejistre modpas la epi al enjoy wifi w jiskaske w bouke.</p></div>
             </div>
+
             <div class="card">
-                <div class="img-container" onclick="openLightbox('screeshotwifi.jpg')">
-                    <img src="screeshotwifi.jpg" alt="Enjoy WiFi" loading="lazy">
+                <img src="screeshotwifi.jpg" alt="Enjoy WiFi" loading="lazy">
+                <div class="card-content">
+                    <h3>KONEKSYON GARANTI</h3>
+                    <p>Swiv etap yo pouw arive konekte.</p>
                 </div>
-                <div class="card-content"><h3>KONEKSYON GARANTI</h3><p>Swiv etap yo pouw arive konekte.</p></div>
             </div>
         </div>
 
         <div class="cta-container">
-            <a href="https://wa.me/50933991013" class="btn-wa">Mande kod sou Whatsapp</a>
+            <a href="https://wa.me/50933991013" class="btn-wa">KONTAKTE MASTER FRESH BAR</a>
         </div>
+
     </div>
 
     <footer>
         © 2026 MASTER FRESH BAR - TOUS DROITS RÉSERVÉS<br>
         <strong>YON MASTER FRESH BAR POU TOUT WOBIYA.</strong>
     </footer>
-
-    <script>
-        function openLightbox(imgSrc) {
-            document.getElementById('lightbox-img').src = imgSrc;
-            window.location.hash = 'lightbox';
-        }
-    </script>
 
 </body>
 </html>
