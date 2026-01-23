@@ -4,151 +4,279 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MASTER FRESH BAR - OFFICIEL</title>
+    
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
     <style>
         :root {
             --orange: #f39c12;
             --blue: #5dade2;
             --dark: #2c3e50;
+            --light: #f8f9fa;
         }
 
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; background: #fff; color: #333; overflow-x: hidden; }
-
-        /* HEADER & LOGO */
-        .main-header { border-bottom: 4px solid var(--orange); background: #fff; display: flex; flex-direction: column; align-items: center; }
-        .logo-box { background: var(--orange); color: white; padding: 15px 30px; text-align: center; font-weight: bold; width: 100%; box-sizing: border-box; }
-        
-        /* NAVIGATION MOBILE */
-        nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; padding: 0; margin: 0; }
-        nav ul li { padding: 12px 10px; font-size: 11px; font-weight: bold; text-transform: uppercase; color: var(--dark); }
-        nav ul li.active { background: #eee; color: var(--orange); }
-
-        /* BANNIÈRE RÉPONSIVE */
-        .hero { 
-            position: relative; 
-            width: 100%; 
-            height: 250px; 
-            background: #444 url('entete.jpg') center/cover no-repeat; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; padding: 0; 
+            background: #ffffff; color: #333; 
         }
-        .hero-overlay { 
-            background: rgba(0,0,0,0.5); 
-            width: 85%; 
-            padding: 15px; 
-            border: 2px solid white; 
-            text-align: center; 
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-        .hero h1 { color: white; font-size: 1.4em; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* GRILLE DE CONTENU */
-        .container { padding: 20px; }
-        .section-title { border-bottom: 2px solid #eee; margin: 20px 0; padding-bottom: 5px; }
-        .section-title h2 { color: var(--blue); font-size: 1.2em; text-transform: uppercase; margin: 0; }
+        .logo-box {
+            background: var(--orange);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
 
-        .card { margin-bottom: 30px; background: #fff; }
-        .card img { width: 100%; height: auto; border-radius: 4px; background: #eee; } /* Fond gris si image manquante */
-        .card h3 { font-size: 1.1em; margin: 10px 0 5px; }
-        .card p { font-size: 0.9em; color: #666; line-height: 1.4; }
+        .logo-box h1 {
+            margin: 0;
+            font-size: clamp(1.8em, 5vw, 2.8em);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-        /* SECTION PRIX */
-        .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f9f9f9; padding: 15px; border-radius: 8px; }
-        .price-box { background: white; padding: 15px; text-align: center; border: 1px solid #eee; }
-        .price-box span { display: block; font-size: 10px; color: var(--blue); text-transform: uppercase; font-weight: bold; }
-        .price-box strong { display: block; font-size: 1.2em; color: var(--orange); margin-top: 5px; }
+        .logo-box small {
+            display: block;
+            font-size: clamp(1em, 3vw, 1.3em);
+            font-weight: bold;
+            margin-top: 5px;
+        }
 
-        .footer { text-align: center; padding: 20px; font-size: 10px; color: #999; border-top: 1px solid #eee; }
+        /* NAV */
+        nav { border-bottom: 4px solid var(--orange); }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0; margin: 0;
+            overflow-x: auto;
+        }
+        nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            height: 250px;
+            background: #333 url('entete.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 15px 15px;
+        }
+        .hero-overlay {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border: 2px solid white;
+            color: white;
+            text-align: center;
+            width: 80%;
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+            border-left: 5px solid var(--orange);
+            padding-left: 15px;
+        }
+        .section-title h2 {
+            margin: 0;
+            font-size: 1.5em;
+            color: var(--blue);
+            text-transform: uppercase;
+        }
+
+        /* GRID CARDS */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        .card img { width: 100%; height: 250px; object-fit: cover; background: #eee; }
+        .card-content { padding: 15px; flex-grow: 1; }
+        .card h3 { margin: 0 0 10px; font-size: 1.2em; color: var(--dark); }
+        .card p { margin: 0; font-size: 0.95em; color: #666; }
+
+        /* PRICING */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .price-box {
+            background: var(--light);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .price-box span { display: block; font-size: 11px; color: var(--blue); font-weight: bold; }
+        .price-box strong { display: block; font-size: 1.4em; color: var(--orange); margin-top: 8px; }
+
+        /* CONTACT CTA */
+        .cta-container { text-align: center; margin-top: 20px; }
+        .btn-wa {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+            transition: 0.3s;
+        }
+        .btn-wa:hover { transform: translateY(-3px); }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 12px;
+            background: #fdfdfd;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
     </style>
 </head>
 <body>
 
-    <header class="main-header">
-        <div class="logo-box">MASTER FRESH BAR<br><small>AK WIFI 24/24</small></div>
+    <header>
+        <div class="logo-box">
+            <h1>MASTER FRESH BAR</h1>
+            <small>AK WIFI 24/24</small>
+        </div>
         <nav>
             <ul>
-                <li class="active">Menu</li>
-                <li>WIFI PLAN</li>
-                <li>Barbeshop</li>
-                <li>Contact</li>
+                <li><a href="#promos">Promos</a></li>
+                <li><a href="#wifi">WiFi Plan</a></li>
+                <li><a href="#barber">Barbershop</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <div class="hero">
-        <div class="hero-overlay">
-            <h2>SPESYAL SOU BABANKOU AK BYE</h2>
-        </div>
-    </div>
-
     <div class="container">
-        <div class="section-title">
-            <h2>DESANN ANBA PAJ LA POUW JWENN KOD WIFI AN</h2>
+        
+        <div class="hero"> 
+            <div class="hero-overlay">
+                <h2>SPESYAL SOU BABANKOU AK BYE</h2>
+            </div>
+        </div>
+
+        <div id="promos" class="section-title">
+            <h2>Sèvis nou yo</h2>
         </div>
         
-        <div class="card">
-            <img src="wifipromo.jpg" alt="Cocktails">
-            <h3>PLAN POU YON JOUNEN</h3>
-            <p>Wifi rapid e ilimite chak jou pandan tout jounen an pou jiskaske w bouke.</p>
+        <div class="grid-cards">
+            <div class="card">
+                <img src="wifipromo.jpg" alt="Plan Wifi" loading="lazy">
+                <div class="card-content">
+                    <h3>PLAN POU YON JOUNEN</h3>
+                    <p>Wifi rapid e ilimite chak jou pandan tout jounen an.</p>
+                </div>
+            </div>
+
+            <div id="barber" class="card">
+                <img src="maidin.jpg" alt="Barbershop" loading="lazy">
+                <div class="card-content">
+                    <h3>MAIDIN BARBERSHOP</h3>
+                    <p>Vin fe tet ou bel nan men pwofesyonèl a pati de 250 goud.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="pwomosyon.jpg" alt="Promotion" loading="lazy">
+                <div class="card-content">
+                    <h3>PWOMOSYON</h3>
+                    <p>Mache ak moun pouw ka pwofite de wifi gratis.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Six.jpg" alt="Fidélité" loading="lazy">
+                <div class="card-content">
+                    <h3>FIDELITE</h3>
+                    <p>Apre 6 jou afile wap peye wifi an, 7e jou an se kado pa w.</p>
+                </div>
+            </div>
         </div>
 
-<div class="card">
-            <img src="maidin.jpg" alt="Cocktails">
-            <h3>MAIDIN BARBERSHOP</h3>
-            <p>Vin fe tet ou bel a pati de 250 goud.</p>
-        </div>
-
-        <div class="card">
-            <img src="pwomosyon.jpg" alt="Espace VIP">
-            <h3>PWOMOSYON</h3>
-            <p>Mache ak moun pouw ka pwofite de wifi gratis.</p>
-        </div>
-
-
-<div class="card">
-            <img src="wifi.jpg" alt="Espace VIP">
-            <h3>AK 50 GOUD SELMAN</h3>
-            <p>Ak selman 50 goud enjoy pandan tout jounen an pou jiskaske w bouke!!!</p>
-        </div>
-
-
-<div class="card">
-            <img src="Six.jpg" alt="Espace VIP">
-            <h3>6 JOU AFILE</h3>
-            <p>Apre 6 jou afile wap peye wifi an san rate yon grenn jou, mande 7e jou an gratis.</p>
-        </div>
-
-
-
-        <div class="section-title">
-            <h2 style="color: var(--orange);">PLAN WIFI</h2>
+        <div id="wifi" class="section-title">
+            <h2>Pri Plan WiFi</h2>
         </div>
 
         <div class="price-grid">
-            <div class="price-box"><span>Plan jounen</span><strong>50 GDS</strong></div>
-            <div class="price-box"><span>Plan 5 jou</span><strong>225 GDS</strong></div>
-            <div class="price-box"><span>Plan 7 jou</span><strong>300 GDS</strong></div>
-            <div class="price-box"><span>Plan 30 jou</span><strong>1000 GDS</strong></div>
+            <div class="price-box"><span>Plan Jounen</span><strong>50 GDS</strong></div>
+            <div class="price-box"><span>Plan 5 Jou</span><strong>225 GDS</strong></div>
+            <div class="price-box"><span>Plan 7 Jou</span><strong>300 GDS</strong></div>
+            <div class="price-box"><span>Plan 30 Jou</span><strong>1000 GDS</strong></div>
         </div>
+
+        <div id="contact" class="section-title">
+            <h2>Konekte Kounye a</h2>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
+                <img src="modpas.jpg" alt="WiFi Code" loading="lazy">
+                <div class="card-content">
+                    <h3>WIFI PASSWORD</h3>
+                    <p>Anrejistre modpas la epi al enjoy wifi w jiskaske w bouke.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="screeshotwifi.jpg" alt="Enjoy WiFi" loading="lazy">
+                <div class="card-content">
+                    <h3>KONEKSYON GARANTI</h3>
+                    <p>Swiv etap yo pouw arive konekte.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <a href="https://wa.me/50933991013" class="btn-wa">Mande kod sou Whatsapp</a>
+        </div>
+
     </div>
 
-
-<div class="card">
-            <img src="modpas.jpg" alt="Espace VIP">
-            <h3>WIFI PASSWORD</h3>
-            <p>Anrejistre modpas la epi al enjoy wifi w jiskaske w bouke</p>
-        </div>
-
-<div class="card">
-            <img src="screeshotwifi.jpg" alt="Espace VIP">
-           
-        
-        </div>
-
-
-    <div class="footer">
+    <footer>
         © 2026 MASTER FRESH BAR - TOUS DROITS RÉSERVÉS<br>
-        YON MASTER FRESH BAR POU TOUT WOBIYA.
-    </div>
+        <strong>YON MASTER FRESH BAR POU TOUT WOBIYA.</strong>
+    </footer>
 
 </body>
 </html>
